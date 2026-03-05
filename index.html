@@ -1,91 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A Special Message</title>
-    <link
-      rel="stylesheet"
-      href="https://pyscript.net/releases/2024.1.1/core.css"
-    />
-    <script
-      type="module"
-      src="https://pyscript.net/releases/2024.1.1/core.js"
-    ></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.2.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.2.1/core.js"></script>
 
     <style>
-      body {
-        background: #ffe5ec;
-        font-family: "Courier New", Courier, monospace;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        margin: 0;
-        overflow: hidden;
-      }
-      #python-output {
-        background: #2d2d2d;
-        color: #ff85a1;
-        padding: 20px;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        font-size: 1.2rem;
-        margin-top: 20px;
-        min-width: 300px;
-      }
-      .heart {
-        position: absolute;
-        animation: float 4s linear infinite;
-        font-size: 24px;
-      }
-      @keyframes float {
-        0% {
-          transform: translateY(100vh);
-          opacity: 1;
+        body {
+            background: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
         }
-        100% {
-          transform: translateY(-10vh);
-          opacity: 0;
+        #love-terminal {
+            background: #1e1e1e;
+            color: #ff758f;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            width: 80%;
+            max-width: 500px;
+            border: 2px solid #ffb3c1;
+            z-index: 10;
         }
-      }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            animation: float Up 5s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
     </style>
-  </head>
-  <body>
-    <h1 style="color: #fb6f92">System Status: Full of Love</h1>
+</head>
+<body>
 
-    <div id="python-output">
-      <script type="py">
+    <h1 style="color: #c9184a;">💖 System Analysis 💖</h1>
+
+    <div id="love-terminal">Loading love_logic.py...</div>
+
+    <script type="py">
+        from pyscript import display
         import random
 
-        def generate_love():
-            messages = ["Infinite Love", "Error: Too much cute", "Heart.exe is running"]
-            heart_count = 5
-            output = f"Running Love_Script.py...\n"
-            output += "--------------------------\n"
-            for i in range(heart_count):
-                output += f"Generating Heart {i+1}... ❤️\n"
-            output += f"\nResult: {random.choice(messages)}"
-            return output
+        def run_analysis():
+            heart_icons = ["❤️", "💖", "💝", "💕", "✨"]
+            status = [
+                "Scanning heart...",
+                "Detecting favorite person...",
+                "Logic check: Happiness = You.",
+                "Result: Infinite Love Found."
+            ]
+            
+            output = ""
+            for line in status:
+                output += f"> {line}\n"
+            
+            output += "\n[ " + " ".join(random.choice(heart_icons) for _ in range(5)) + " ]"
+            
+            # This targets the 'love-terminal' ID specifically
+            display(output, target="love-terminal")
 
-        # This displays the string in our HTML div
-        display(generate_love(), target="python-output")
-      </script>
-    </div>
+        run_analysis()
+    </script>
 
     <script>
-      // Simple JS for the background hearts
-      setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "💖";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 4000);
-      }, 400);
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
     </script>
-  </body>
+</body>
 </html>
